@@ -1,0 +1,17 @@
+# 1. Lưu PAT vào biến môi trường (tránh lộ token trong shell history)
+export CR_PAT=ghp_xxxxxxxxxxxxxxxxxxxx
+
+# 2. Đăng nhập GHCR bằng PAT qua stdin
+echo $CR_PAT | docker login ghcr.io -u harry-leon --password-stdin
+
+# 3. Build image cục bộ với tag 1.0.0
+docker build -t payment-service:1.0.0 .
+
+# 4. Gắn tag chuẩn namespace của GitHub Container Registry
+docker tag payment-service:1.0.0 ghcr.io/harry-leon/payment-service:1.0.0
+
+# 5. Đẩy image lên GHCR
+docker push ghcr.io/harry-leon/payment-service:1.0.0
+
+# 6. Kiểm tra image cục bộ
+docker images | grep payment-service
